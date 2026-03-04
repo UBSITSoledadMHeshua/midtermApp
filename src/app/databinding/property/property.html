@@ -1,1 +1,141 @@
-<p>property works!</p>
+<div class="container mt-4">
+    <h2>Property Binding Examples</h2>
+    <p class="text-muted">Using [property]="expression" to bind to DOM properties</p>
+  
+    <!-- Button Disabled Property -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">1. Button Disabled Property</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>[disabled]="isButtonDisabled"</strong></p>
+        <button class="btn btn-primary" [disabled]="isButtonDisabled">
+          This button is {{ isButtonDisabled ? 'disabled' : 'enabled' }}
+        </button>
+        <p class="mt-2">isButtonDisabled = {{ isButtonDisabled }}</p>
+      </div>
+    </div>
+  
+    <!-- Image Source Property -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">2. Image Source Property</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>[src]="imageSource"</strong> and <strong>[alt]="imageAlt"</strong></p>
+        <img [src]="imageSource" [alt]="imageAlt" [width]="imageWidth" class="border p-2">
+        <p class="mt-2">imageSource = {{ imageSource }}</p>
+        <p>imageAlt = {{ imageAlt }}</p>
+      </div>
+    </div>
+  
+    <!-- Link Href Property -->
+    <div class="card mb-4">
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0">3. Link Href Property</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>[href]="linkUrl"</strong></p>
+        <a [href]="linkUrl" target="_blank" class="btn btn-link">
+          Visit University of Baguio
+        </a>
+        <p class="mt-2">linkUrl = {{ linkUrl }}</p>
+      </div>
+    </div>
+  
+    <!-- Input Placeholder Property -->
+    <div class="card mb-4">
+      <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0">4. Input Placeholder Property</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>[placeholder]="inputPlaceholder"</strong></p>
+        <input type="text" class="form-control" [placeholder]="inputPlaceholder">
+        <p class="mt-2">inputPlaceholder = {{ inputPlaceholder }}</p>
+      </div>
+    </div>
+  
+    <!-- Button Click Counter -->
+    <div class="card mb-4">
+      <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">5. Button Click Event + Property Binding</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>(click)="onButtonClick()"</strong> and <strong>[disabled]="isButtonDisabled"</strong></p>
+        <button class="btn btn-danger" [disabled]="isButtonDisabled" (click)="onButtonClick()">
+          Click Me!
+        </button>
+        <p class="mt-2">Click Count: {{ clickCount }}</p>
+        <p>isButtonDisabled = {{ isButtonDisabled }}</p>
+        <p class="text-info">After first click, button stays enabled!</p>
+      </div>
+    </div>
+  
+    <!-- Input Value Property -->
+    <div class="card mb-4">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0">6. Input Value Property (One-way binding)</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>[value]="inputName"</strong> - one-way binding</p>
+        <input type="text" class="form-control" [value]="inputName" placeholder="Enter name">
+        <p class="mt-2">inputName = {{ inputName }}</p>
+        <p class="text-muted">Note: Changing the input doesn't update inputName (one-way binding)</p>
+      </div>
+    </div>
+  
+    <!-- Property Binding Summary -->
+    <div class="card mb-4">
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Property Binding Summary</h5>
+      </div>
+      <div class="card-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Syntax</th>
+              <th>Property</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>[disabled]</code></td>
+              <td>isButtonDisabled</td>
+              <td>{{ isButtonDisabled }}</td>
+            </tr>
+            <tr>
+              <td><code>[src]</code></td>
+              <td>imageSource</td>
+              <td>{{ imageSource }}</td>
+            </tr>
+            <tr>
+              <td><code>[alt]</code></td>
+              <td>imageAlt</td>
+              <td>{{ imageAlt }}</td>
+            </tr>
+            <tr>
+              <td><code>[width]</code></td>
+              <td>imageWidth</td>
+              <td>{{ imageWidth }}</td>
+            </tr>
+            <tr>
+              <td><code>[href]</code></td>
+              <td>linkUrl</td>
+              <td>{{ linkUrl }}</td>
+            </tr>
+            <tr>
+              <td><code>[placeholder]</code></td>
+              <td>inputPlaceholder</td>
+              <td>{{ inputPlaceholder }}</td>
+            </tr>
+            <tr>
+              <td><code>[value]</code></td>
+              <td>inputName</td>
+              <td>{{ inputName }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

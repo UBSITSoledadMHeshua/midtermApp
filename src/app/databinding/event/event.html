@@ -1,1 +1,184 @@
-<p>event works!</p>
+<div class="container mt-4">
+    <h2>Event Binding Examples</h2>
+    <p class="text-muted">Using (event)="handler()" to respond to user actions</p>
+  
+    <!-- Event Log -->
+    <div class="card mb-4 bg-light">
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Event Log (Last 5 Events)</h5>
+      </div>
+      <div class="card-body">
+        <ul class="list-group">
+          <li *ngFor="let log of eventLog" class="list-group-item list-group-item-info">
+            {{ log }}
+          </li>
+          <li *ngIf="eventLog.length === 0" class="list-group-item text-muted">
+            No events yet. Interact with the elements below!
+          </li>
+        </ul>
+      </div>
+    </div>
+  
+    <!-- Click Events -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">1. Click Events</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>(click)="onButtonClick()"</strong></p>
+            <button class="btn btn-primary me-2" (click)="onButtonClick()">
+              Click Me!
+            </button>
+            <button class="btn btn-warning" (dblclick)="onDoubleClick()">
+              Double-Click Me
+            </button>
+            <p class="mt-2">Click Count: {{ clickCount }}</p>
+            <p>Button is {{ isButtonDisabled ? 'disabled' : 'enabled' }}</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0">2. Mouse Events</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>(mouseenter)</strong> and <strong>(mouseleave)</strong></p>
+            <div class="p-3 border rounded" 
+                 (mouseenter)="onMouseEnter()" 
+                 (mouseleave)="onMouseLeave()"
+                 [style.background-color]="isHovered ? '#e3f2fd' : '#f8f9fa'">
+              Hover over me! Status: {{ isHovered ? 'Hovered' : 'Not hovered' }}
+            </div>
+            
+            <p class="mt-3"><strong>(mousemove)</strong> - Move mouse in box:</p>
+            <div class="p-3 border rounded bg-secondary text-white" 
+                 (mousemove)="onMouseMove($event)"
+                 style="height: 100px; cursor: crosshair;">
+              Mouse Position: X={{ mousePosition.x }}, Y={{ mousePosition.y }}
+            </div>
+  
+            <p class="mt-3"><strong>(contextmenu)</strong> - Right-click prevented:</p>
+            <div class="p-3 border rounded bg-danger text-white" 
+                 (contextmenu)="onRightClick($event)"
+                 style="cursor: context-menu;">
+              Right-click on me (browser menu prevented)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Keyboard Events -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-header bg-info text-white">
+            <h5 class="mb-0">3. Keyboard Events</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>(keypress)</strong>="onKeyPress($event)"</p>
+            <input type="text" class="form-control" 
+                   (keypress)="onKeyPress($event)" 
+                   placeholder="Type any key...">
+            <p class="mt-2">Last key pressed: <strong>{{ lastKeyPressed || 'None' }}</strong></p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">4. Input Events</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>(input)</strong>="onInputChange($event)"</p>
+            <input type="text" class="form-control" 
+                   (input)="onInputChange($event)" 
+                   placeholder="Type something...">
+            <p class="mt-2">Typed: <strong>{{ typedInput || 'Nothing yet' }}</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Form Events -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">5. Form Submit</h5>
+          </div>
+          <div class="card-body">
+            <form (submit)="onFormSubmit($event)">
+              <div class="mb-3">
+                <label class="form-label">Enter something:</label>
+                <input type="text" class="form-control" 
+                       [(ngModel)]="inputValue" name="inputField">
+              </div>
+              <button type="submit" class="btn btn-danger">Submit</button>
+            </form>
+            <p class="mt-2 text-success">{{ formMessage }}</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0">6. Change Events</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>(change)</strong> on select dropdown</p>
+            <select class="form-select mb-3" 
+                    [(ngModel)]="selectedFramework" 
+                    (change)="onSelectionChange(selectedFramework)">
+              <option *ngFor="let f of frameworks" [value]="f.name">
+                {{ f.value }}
+              </option>
+            </select>
+            <p>Selected: <strong>{{ selectedFramework }}</strong></p>
+  
+            <p><strong>(input)</strong> on color picker</p>
+            <input type="color" class="form-control form-control-color w-100" 
+                   [value]="selectedColor" 
+                   (input)="onColorChange($event)">
+            <p class="mt-2">Selected color: <strong>{{ selectedColor }}</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Event Binding Summary -->
+    <div class="card mb-4">
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Event Binding Summary</h5>
+      </div>
+      <div class="card-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Syntax</th>
+              <th>Handler</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Click</td><td>(click)</td><td>onButtonClick()</td></tr>
+            <tr><td>Double Click</td><td>(dblclick)</td><td>onDoubleClick()</td></tr>
+            <tr><td>Mouse Enter</td><td>(mouseenter)</td><td>onMouseEnter()</td></tr>
+            <tr><td>Mouse Leave</td><td>(mouseleave)</td><td>onMouseLeave()</td></tr>
+            <tr><td>Mouse Move</td><td>(mousemove)</td><td>onMouseMove($event)</td></tr>
+            <tr><td>Right Click</td><td>(contextmenu)</td><td>onRightClick($event)</td></tr>
+            <tr><td>Key Press</td><td>(keypress)</td><td>onKeyPress($event)</td></tr>
+            <tr><td>Input</td><td>(input)</td><td>onInputChange($event)</td></tr>
+            <tr><td>Submit</td><td>(submit)</td><td>onFormSubmit($event)</td></tr>
+            <tr><td>Change</td><td>(change)</td><td>onSelectionChange()</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

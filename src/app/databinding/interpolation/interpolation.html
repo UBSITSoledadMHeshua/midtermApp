@@ -1,1 +1,40 @@
-<p>interpolation works!</p>
+<div class="container mt-4">
+    <h2>String Interpolation Examples</h2>
+    
+    <!-- Basic interpolation -->
+    <div class="card mb-3">
+      <div class="card-header">Basic String Interpolation</div>
+      <div class="card-body">
+        <p><strong>Title:</strong> {{ title }}</p>
+        <p><strong>Student:</strong> {{ studentName }}</p>
+        <p><strong>Course:</strong> {{ courseCode }}</p>
+        <p><strong>Year:</strong> {{ currentYear }}</p>
+        <p><strong>Welcome Message:</strong> {{ getWelcomeMessage() }}</p>
+      </div>
+    </div>
+  
+    <!-- Object interpolation with JsonPipe -->
+    <div class="card mb-3">
+      <div class="card-header">Object Interpolation with JsonPipe</div>
+      <div class="card-body">
+        <p><strong>User Name:</strong> {{ user.name }}</p>
+        <p><strong>Position:</strong> {{ user.position }}</p>
+        <p><strong>Department:</strong> {{ user.department }}</p>
+        <p><strong>Role:</strong> {{ user.details?.role }}</p>
+        <p><strong>Full User Object (JSON):</strong> {{ user | json }}</p>
+      </div>
+    </div>
+  
+  
+    <div class="card mb-3">
+      <div class="card-header">Two-Way Binding Example (uses FormsModule)</div>
+      <div class="card-body">
+        <select class="form-select" [(ngModel)]="selectedCountryId">
+          <option *ngFor="let country of countries" [value]="country.id">
+            {{ country.name }}
+          </option>
+        </select>
+        <p class="mt-2"><strong>Selected Country ID:</strong> {{ selectedCountryId }}</p>
+      </div>
+    </div>
+  </div>
